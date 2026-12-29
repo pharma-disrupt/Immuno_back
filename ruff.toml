@@ -1,0 +1,4 @@
+# Deterministic lint scope — immune to ruff's changing default rules.
+# (This is ruff's documented default set, made explicit.)
+[lint]
+select = ["E4", "E7", "E9", "F"]
