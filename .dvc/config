@@ -1,0 +1,5 @@
+# DVC configuration (https://dvc.org/doc).
+# Set the private data remote before first use, e.g.:
+#   dvc remote add -d storage s3://<bucket>/immuno_back
+#   dvc remote add -d storage gdrive://<folder-id>
+#   dvc remote add -d storage /mnt/lab-nas/immuno_back_dvc
