@@ -1,0 +1,8 @@
+# Runtime
+numpy
+pandas
+matplotlib
+
+# Dev / CI
+pytest
+ruff
