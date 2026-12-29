@@ -1,0 +1,12 @@
+title: Immuno_back
+description: Backbone for immunological research — protocols, guides, and analysis updates.
+theme: minima
+url: https://pharma-disrupt.github.io
+baseurl: /Immuno_back
+markdown: kramdown
+permalink: pretty
+header_pages:
+  - protocols/index.md
+  - guides/index.md
+  - news/index.md
+  - about.md
