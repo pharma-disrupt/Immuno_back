@@ -1,0 +1,6 @@
+# Example pipeline configuration — copy per study and adjust.
+example:
+  inputs: []            # e.g. ["data/raw/run01/panel1.fcs"]
+  description: >
+    Placeholder configuration for the example rule in pipelines/Snakefile.
+    Real studies copy this file, name it after the study, and fill it in.
