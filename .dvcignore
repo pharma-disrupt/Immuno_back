@@ -1,0 +1,5 @@
+# Paths DVC should never track or hash
+/.git
+/.github
+/site
+/.dvc
