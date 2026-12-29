@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+
+# Jekyll
+site/_site/
+site/.jekyll-cache/
+.sass-cache/
+
+# Data — raw & processed live in DVC, never in git
+data/raw/*
+!data/raw/.gitignore
+data/processed/*
+!data/processed/.gitignore
+*.fcs
+*.fastq
+*.fastq.gz
+*.bcl
+
+# DVC internals (config/.dvcignore/.dvc files ARE tracked)
+.dvc/cache/
+.dvc/tmp/
+.dvc/config.local
+
+# Secrets & environment
+.env
+.env.*
+*.pem
+*.key
+credentials*
+
+# OS
+.DS_Store
+Thumbs.db
