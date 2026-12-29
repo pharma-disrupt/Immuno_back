@@ -1,0 +1,27 @@
+# Immuno_back — reproducible analysis pipelines (Snakemake).
+# Conventions for adding rules: pipelines/AGENTS.md
+# Run from the repo root:
+#   snakemake -s pipelines/Snakefile --use-conda --cores 4
+
+from pathlib import Path
+
+REPO = Path(workflow.basedir).parent  # pipelines/ -> repo root
+
+configfile: str(REPO / "config" / "example.yaml")
+
+
+rule all:
+    input:
+        "data/processed/example/example.marker",
+
+
+rule example_step:
+    """Placeholder rule — replace with a real analysis step."""
+    input:
+        data=config["example"]["inputs"],
+    output:
+        "data/processed/example/example.marker",
+    conda:
+        "envs/example.yaml",
+    shell:
+        "mkdir -p $(dirname {output}) && touch {output}"
