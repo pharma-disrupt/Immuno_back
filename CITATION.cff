@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: >-
+  If you use this repository in your work, please cite it using
+  this metadata.
+type: software
+title: Immuno_back
+version: 0.1.0
+authors:
+  - name: pharma-disrupt
+    website: 'https://github.com/pharma-disrupt'
+repository-code: 'https://github.com/pharma-disrupt/Immuno_back'
+url: 'https://pharma-disrupt.github.io/Immuno_back/'
+abstract: >-
+  Backbone repository for immunological research: a reusable analysis package
+  (flow cytometry, immunoassays, BCR/TCR repertoires, epitope tools),
+  reproducible Snakemake pipelines, DVC-versioned data with a strict
+  public-data policy, a queryable context layer for humans and AI agents,
+  and a documentation website published via GitHub Pages.
+keywords:
+  - immunology
+  - bioinformatics
+  - flow-cytometry
+  - immune-repertoire
+  - reproducibility
+license: MIT
