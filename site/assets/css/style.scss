@@ -1,0 +1,17 @@
+---
+---
+@import "minima";
+
+/* Immuno_back tweaks */
+.site-header {
+  border-bottom: 2px solid #4a6b8a;
+}
+.post-content h2,
+.page-content h2 {
+  border-left: 4px solid #4a6b8a;
+  padding-left: 0.5rem;
+}
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
