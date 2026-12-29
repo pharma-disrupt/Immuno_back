@@ -1,0 +1,55 @@
+# Immuno_back context graph — machine-readable map of the repo.
+# One line per node/edge (grep-friendly). Schema:
+#   node: {id, kind, tags: [..], reads: [..], tests: [..], notes: path}
+#   edge: {from, to, kind: calls|reads|uses|tests|runs|installs}
+# Keep it honest: python scripts/context.py verify (CI runs it on every PR —
+# it fails if a node goes stale or a new .py file under src/ or scripts/ is unmapped).
+
+nodes:
+  - {id: src/immuno, kind: package, tags: [package, python], tests: [tests/test_package.py]}
+  - {id: src/immuno/flow, kind: package, tags: [fcs, flow, cytometry], reads: [data/raw], notes: context/notes/flow.md}
+  - {id: src/immuno/assays, kind: package, tags: [elisa, qpcr, assay]}
+  - {id: src/immuno/repertoire, kind: package, tags: [vdj, bcr, tcr, repertoire], notes: context/notes/repertoire.md}
+  - {id: src/immuno/epitope, kind: package, tags: [epitope, immunoinformatics]}
+  - {id: src/immuno/utils, kind: package, tags: [utils, plotting, io]}
+  - {id: src/scripts, kind: dir, tags: [entrypoints]}
+  - {id: pipelines/Snakefile, kind: workflow, tags: [snakemake, pipeline]}
+  - {id: pipelines/config/example.yaml, kind: config, tags: [snakemake, config]}
+  - {id: pipelines/envs/example.yaml, kind: config, tags: [conda, env]}
+  - {id: scripts/context.py, kind: tool, tags: [context, graph, cli], tests: [tests/test_context.py]}
+  - {id: context/INDEX.md, kind: doc, tags: [context, index]}
+  - {id: context/graph.yaml, kind: doc, tags: [context, graph]}
+  - {id: context/notes/flow.md, kind: doc, tags: [notes, flow]}
+  - {id: context/notes/repertoire.md, kind: doc, tags: [notes, repertoire]}
+  - {id: site/index.md, kind: doc, tags: [site, home]}
+  - {id: site/_config.yml, kind: config, tags: [site, jekyll]}
+  - {id: docs/STATE.md, kind: doc, tags: [state, memory]}
+  - {id: docs/DECISIONS.md, kind: doc, tags: [decisions, adr]}
+  - {id: data, kind: data, tags: [data, dvc]}
+  - {id: data/raw, kind: data, tags: [data, raw, dvc]}
+  - {id: data/processed, kind: data, tags: [data, processed, dvc]}
+  - {id: data/metadata, kind: data, tags: [data, metadata]}
+  - {id: data/external, kind: data, tags: [data, external]}
+  - {id: envs/requirements.txt, kind: config, tags: [env, deps]}
+  - {id: envs/environment.yml, kind: config, tags: [env, conda]}
+  - {id: Makefile, kind: build, tags: [make, commands]}
+  - {id: .github/workflows/ci.yml, kind: ci, tags: [ci, guard, lint, test]}
+  - {id: .github/workflows/pages.yml, kind: ci, tags: [pages, deploy]}
+  - {id: AGENTS.md, kind: doc, tags: [agents, rules]}
+  - {id: README.md, kind: doc, tags: [readme, overview]}
+  - {id: analyses, kind: dir, tags: [analyses, frozen]}
+  - {id: notebooks, kind: dir, tags: [notebooks, exploration]}
+
+edges:
+  - {from: pipelines/Snakefile, to: src/immuno/flow, kind: calls}
+  - {from: pipelines/Snakefile, to: src/immuno/repertoire, kind: calls}
+  - {from: pipelines/Snakefile, to: pipelines/config/example.yaml, kind: reads}
+  - {from: pipelines/Snakefile, to: pipelines/envs/example.yaml, kind: uses}
+  - {from: src/immuno/flow, to: data/raw, kind: reads}
+  - {from: scripts/context.py, to: context/graph.yaml, kind: reads}
+  - {from: tests/test_context.py, to: scripts/context.py, kind: tests}
+  - {from: tests/test_package.py, to: src/immuno, kind: tests}
+  - {from: Makefile, to: scripts/context.py, kind: runs}
+  - {from: .github/workflows/ci.yml, to: scripts/context.py, kind: runs}
+  - {from: .github/workflows/ci.yml, to: envs/requirements.txt, kind: installs}
+  - {from: site/index.md, to: site/_config.yml, kind: uses}
