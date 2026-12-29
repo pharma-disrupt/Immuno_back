@@ -1,0 +1,16 @@
+# Immuno_back
+
+> Immunology research backbone: source code, versioned data (DVC), reproducible pipelines, working docs, and a public website — one public GitHub repo (pharma-disrupt/Immuno_back).
+
+Read AGENTS.md first, then docs/STATE.md.
+Query, don't crawl: python scripts/context.py find|impact|map <topic-or-path>
+Never commit: data/raw/**, *.fcs, *.fastq.gz, .env, files >10 MB — CI path-guard rejects these.
+Frozen: analyses/* are snapshots — create a new dated folder, never edit an existing one.
+
+## Map
+- [AGENTS.md](AGENTS.md): commands, boundaries, workflow — the source of truth
+- [docs/STATE.md](docs/STATE.md): current focus, in-flight branches, session log
+- [context/INDEX.md](context/INDEX.md): path | purpose | read-when
+- [docs/DECISIONS.md](docs/DECISIONS.md): settled architecture choices (ADR log)
+- [data/AGENTS.md](data/AGENTS.md): data tiering rules (git vs DVC)
+- [README.md](README.md): full repo map and quickstart
